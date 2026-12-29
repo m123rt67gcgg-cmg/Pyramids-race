@@ -29,7 +29,7 @@ legend{padding:0;margin-bottom:6px;color:var(--muted);font-size:.9rem}
 .keys{margin:18px 0 0;color:var(--muted);font-size:.9rem}
 .keys b{color:var(--bone);font-weight:600}
 .credit{margin:12px 0 0;font-size:.75rem;color:var(--muted)}.credit a{color:inherit}.go:disabled{opacity:.6;cursor:default}
-.best{margin:0 0 14px}
+.best{margin:0 0 14px}#colors,#quals{flex-wrap:wrap}#quals .lv{flex:1 1 30%}#worlds .panel{width:min(860px,100%)}#wl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}@media(max-width:640px){#wl{grid-template-columns:1fr 1fr}}.wc{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--line);aspect-ratio:4/3;background:#2a1a12}.wc img{width:100%;height:100%;object-fit:cover;display:block}.wc b{position:absolute;inset:auto 0 0;padding:22px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.85))}.wc[aria-pressed=true]{border-color:var(--accent)}
 .center{align-items:center;justify-content:center;background:rgba(27,24,56,.78)}
 .center h2{font-size:clamp(2.4rem,8vw,4rem)}
 table{width:100%;border-collapse:collapse;margin:14px 0}
@@ -108,18 +108,18 @@ h1{background:linear-gradient(#fff0c9,#f5b83d 55%,#b86a1c);-webkit-background-cl
 </div>
 <main id="menu" class="screen"><div class="panel">
  <h1>سباق الأهرامات</h1>
- <p class="lead">ثلاث لفات وقت الغروب ضد خمس سيارات. تنطلق من المركز الأخير.</p>
+ <p class="lead">ثلاث لفات في أربعة عوالم ضد خمس سيارات. تنطلق من المركز الأخير.</p>
  <fieldset><legend>لون سيارتك</legend><div class="row" id="colors"></div></fieldset>
  <fieldset><legend>مستوى المنافسين</legend><div class="row" id="levels"></div></fieldset>
  <fieldset><legend>جودة الرسوم</legend><div class="row" id="quals"></div></fieldset>
   <p class="best" id="best"></p>
- <button class="go" id="start">ابدأ السباق</button>
+ <p class="best" id="chal"></p><button class="second" id="wb"></button><button class="go" id="start">ابدأ السباق</button>
  <button class="second" id="mp">العب مع الأصدقاء</button>
  <p class="keys kb"><b>الأسهم</b> أو <b>WASD</b> للقيادة، <b>Shift</b> للنيترو، <b>E</b> لاستخدام العنصر، <b>المسافة</b> للانجراف، <b>R</b> للعودة إلى الطريق، <b>P</b> للإيقاف. الانجراف يملأ النيترو.</p>
  <p class="keys tc">السيارة تتسارع وحدها. وجّهها بالسهمين، والتقط الصناديق ثم اضغط زر العنصر لاستخدامه.</p>
  <p class="credit">نموذج السيارة: <a href="https://sketchfab.com/3d-models/lamborghini-venevo-5884f95259ff411c95510cdde5ede33e" target="_blank" rel="noopener"><bdi>Lamborghini Venevo</bdi></a> من تصميم <bdi>Jonrss</bdi>، برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi>CC BY 4.0</bdi></a>، مع تخفيف التفاصيل وتغيير الألوان.</p>
 </div></main>
-<section id="room" class="screen center" hidden><div class="panel"><h2>العب مع الأصدقاء</h2>
+<section id="worlds" class="screen center" hidden><div class="panel"><h2>اختر عالم السباق</h2><div id="wl"></div><button class="second" id="wx">رجوع</button></div></section><section id="room" class="screen center" hidden><div class="panel"><h2>العب مع الأصدقاء</h2>
 <div id="rmIn"><label>اسمك<input id="rmName" maxlength="12" autocomplete="off"></label><button class="go" id="rmNew">أنشئ غرفة خاصة</button><div class="jn"><input id="rmIn2" maxlength="5" placeholder="كود الغرفة" autocomplete="off" autocapitalize="characters" aria-label="كود الغرفة"><button class="second" id="rmJoin">انضم</button></div></div>
 <div id="rmLobby" hidden><div class="jn"><b id="rmCode"></b><button class="second" id="rmCopy">انسخ الكود</button></div><ul id="rmList"></ul><button class="go" id="rmGo">ابدأ السباق للجميع</button></div>
 <p id="rmMsg" role="status"></p><button class="second" id="rmBack">رجوع</button></div></section>
